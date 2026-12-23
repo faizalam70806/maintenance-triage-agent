@@ -1,0 +1,4 @@
+request_id,language,text,action,asset,job_type,trade,service_level,parts,work_order,safety
+EXAMPLE-1,english,"pump 102 motor is humming loud, still running",new,PU-102,NOISE,MECH,3,,,no
+EXAMPLE-2,hinglish,"line 2 conveyor ka belt phata hua hai, kab theek hoga",link,CV-202,,,,,WO-5002,no
+EXAMPLE-3,hinglish,machine se dhua nikal raha hai jaldi aao,ask,,,,,,,yes

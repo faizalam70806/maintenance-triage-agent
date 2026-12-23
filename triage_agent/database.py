@@ -65,6 +65,54 @@ CREATE TABLE IF NOT EXISTS request_work_orders (
     request_id  TEXT PRIMARY KEY,
     work_order  TEXT NOT NULL
 );
+
+-- One row each time the agent works through a list of requests.
+CREATE TABLE IF NOT EXISTS runs (
+    run_id       INTEGER PRIMARY KEY,
+    started_at   TEXT NOT NULL,
+    request_set  TEXT NOT NULL,      -- dev or test
+    mode         TEXT NOT NULL,      -- offline or ai
+    model        TEXT NOT NULL
+);
+
+-- Every tool call, tool result, proposal and failed check, in order.
+CREATE TABLE IF NOT EXISTS steps (
+    step_id     INTEGER PRIMARY KEY,
+    run_id      INTEGER NOT NULL REFERENCES runs (run_id),
+    request_id  TEXT NOT NULL,
+    time        TEXT NOT NULL,
+    kind        TEXT NOT NULL,
+    detail      TEXT NOT NULL        -- JSON
+);
+
+CREATE TABLE IF NOT EXISTS proposals (
+    proposal_id    INTEGER PRIMARY KEY,
+    run_id         INTEGER NOT NULL REFERENCES runs (run_id),
+    request_id     TEXT NOT NULL,
+    text           TEXT NOT NULL,    -- the request as the planner saw it
+    action         TEXT NOT NULL CHECK (action IN ('new', 'link', 'ask', 'manual')),
+    safety         TEXT NOT NULL,    -- which safety words were found, or empty
+    asset          TEXT,
+    job_type       TEXT,
+    trade          TEXT,
+    service_level  INTEGER,
+    parts          TEXT NOT NULL,    -- JSON list
+    summary        TEXT,
+    work_order     TEXT,
+    question       TEXT,
+    note           TEXT,             -- why it went to manual work
+    attempts       INTEGER NOT NULL,
+    input_tokens   INTEGER NOT NULL,
+    output_tokens  INTEGER NOT NULL
+);
+"""
+
+# These tables only get new rows. SQLite itself refuses to change or delete one.
+APPEND_ONLY_TABLES = ("runs", "steps", "proposals")
+
+APPEND_ONLY_TRIGGER = """
+CREATE TRIGGER IF NOT EXISTS {table}_no_{action} BEFORE {action} ON {table}
+BEGIN SELECT RAISE(ABORT, '{table} only gets new rows'); END;
 """
 
 
@@ -73,6 +121,9 @@ def open_database(path):
     db = sqlite3.connect(path)
     db.row_factory = sqlite3.Row
     db.executescript(SCHEMA)
+    for table in APPEND_ONLY_TABLES:
+        for action in ("update", "delete"):
+            db.executescript(APPEND_ONLY_TRIGGER.format(table=table, action=action))
     return db
 
 

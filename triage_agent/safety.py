@@ -5,7 +5,7 @@ A word that is too common alone needs a second word next to it. For example,
 "current" can be a motor current, but "current lagta hai" means a shock.
 The list would rather flag too much than too little.
 """
-import re
+from .words import find, plain_words
 
 SAFETY_PATTERNS = {
     "fire": [
@@ -36,20 +36,14 @@ SAFETY_PATTERNS = {
 }
 
 
-def plain_words(text):
-    """Lower case, no punctuation, single spaces: "Won't start!!" -> "wont start"."""
-    text = re.sub(r"['’]", "", text.lower())
-    return " ".join(re.findall(r"[a-z0-9]+", text))
-
-
 def find_safety_words(text):
     """Return for example "fire (aag)", or an empty string if nothing was found."""
     words = plain_words(text)
     found = []
     for problem, patterns in SAFETY_PATTERNS.items():
-        match = re.search(rf"\b(?:{'|'.join(patterns)})\b", words)
+        match = find("|".join(patterns), words)
         if match:
-            found.append(f"{problem} ({match.group()})")
+            found.append(f"{problem} ({match})")
     return ", ".join(found)
 
 
