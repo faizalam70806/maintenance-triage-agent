@@ -14,6 +14,7 @@ class DatabaseTest(unittest.TestCase):
         self.folder = Path(folder.name)
         self.db = open_database(self.folder / "agent.db")
         self.addCleanup(self.db.close)
+        self.db.execute("PRAGMA synchronous = OFF")  # a temporary file, so no need to wait
         load_data(self.db)
         load_requests(self.db, read_requests("dev"))
         self.read_db = open_read_only(self.folder / "agent.db")

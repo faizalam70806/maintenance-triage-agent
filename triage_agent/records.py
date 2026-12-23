@@ -1,4 +1,4 @@
-"""Saves and reads runs, steps and proposals."""
+"""Saves and reads runs, steps, proposals and decisions."""
 import json
 from datetime import datetime, timezone
 
@@ -56,4 +56,32 @@ def run_proposals(db, run_id):
 
 
 def undecided_requests(db):
-    return db.execute("SELECT * FROM requests ORDER BY rowid").fetchall()
+    return db.execute("""
+        SELECT * FROM requests
+        WHERE request_id NOT IN (SELECT request_id FROM decisions
+                                 JOIN proposals USING (proposal_id))
+        ORDER BY rowid
+    """).fetchall()
+
+
+def waiting_proposals(db):
+    """Proposals of the latest run without a decision. Safety first, then critical assets."""
+    return db.execute("""
+        SELECT proposals.*
+        FROM proposals
+        LEFT JOIN assets USING (asset)
+        WHERE run_id = (SELECT MAX(run_id) FROM runs)
+          AND proposal_id NOT IN (SELECT proposal_id FROM decisions)
+        ORDER BY safety <> '' DESC,
+                 criticality IS 'High' DESC,
+                 COALESCE(service_level, 5),
+                 proposal_id
+    """).fetchall()
+
+
+def decision_log(db):
+    return db.execute("""
+        SELECT decisions.*, request_id, action, model, input_tokens, output_tokens
+        FROM decisions JOIN proposals USING (proposal_id) JOIN runs USING (run_id)
+        ORDER BY decision_id
+    """).fetchall()

@@ -16,6 +16,7 @@ def score_planner(planner, request_set, requests):
     with tempfile.TemporaryDirectory() as folder:
         path = Path(folder) / "score.db"
         db = open_database(path)
+        db.execute("PRAGMA synchronous = OFF")  # a temporary file, so no need to wait
         load_data(db)
         read_db = open_read_only(path)
         try:
