@@ -1,8 +1,16 @@
 # Maintenance Triage Agent
 
-A small Python agent that reads short, messy maintenance requests in English and Hinglish (Hindi in Roman script) and proposes a work order for each one: asset, job type, trade, urgency and spare parts. A person approves every proposal, and nothing is ordered or sent.
+A small Python agent that reads short, messy maintenance requests in English and Hinglish (Hindi in Roman script) and proposes a work order for each one: asset, job type, trade, urgency and spare parts.
 
-All data here is synthetic. This is a portfolio project, and it makes no claims about business results.
+![Four messy requests in English and Hinglish, each next to its proposal: two new work orders, one link to an open work order and one question. Two are marked as safety requests](docs/proposals.png)
+
+**Result:** the offline rules get all 30 development requests right, but I tuned them on exactly those 30, so this proves little. The test requests are not filled in yet and AI mode has not been run live, so there is no real score yet.
+
+```bash
+python3 -m triage_agent demo
+```
+
+You need Python 3.12 and nothing else. A person approves every proposal, and nothing is ordered or sent. All data here is synthetic. This is a portfolio project, and it makes no claims about business results.
 
 ## The problem
 

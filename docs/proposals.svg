@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="540" viewBox="0 0 1200 540" role="img">
+<title>Four maintenance requests and the proposal for each</title>
+<rect x="0" y="0" width="1200" height="540" rx="22" fill="#0B53CE"/>
+<text x="48" y="70" font-family="Inter" font-style="normal" font-weight="800" font-size="36" fill="#F9FBFF" text-anchor="start">Messy requests in, one checked proposal each</text>
+<text x="48" y="106" font-family="Inter" font-style="normal" font-weight="500" font-size="20" fill="#D5E3FB" text-anchor="start">Real output of the offline rules, no AI used. The requests are synthetic, in English and Hinglish.</text>
+<rect x="48" y="136" width="500" height="82" rx="18" fill="#F9FBFF"/>
+<text x="72" y="185" font-family="Inter" font-style="normal" font-weight="500" font-size="21" fill="#101A3F" text-anchor="start">smoke coming out of main panel plant 1 !!</text>
+<path d="M566 177L602 177" stroke="#E9BA36" stroke-width="6" fill="none"/>
+<path d="M603.8 164L603.8 190L622 177Z" fill="#E9BA36"/>
+<rect x="640" y="136" width="512" height="82" rx="14" fill="#101A3F"/>
+<text x="664" y="170" font-family="Inter" font-style="normal" font-weight="700" font-size="22" fill="#F9FBFF" text-anchor="start">New work order</text>
+<text x="664" y="199" font-family="Inter" font-style="normal" font-weight="500" font-size="20" fill="#D5E3FB" text-anchor="start">EP-601, electrical part, level 1</text>
+<rect x="1042.2" y="147" width="91.8047" height="30" rx="15.0" fill="#E9BA36"/><text x="1088.1" y="167.76" font-family="Inter" font-style="normal" font-weight="700" font-size="16" fill="#101A3F" text-anchor="middle">SAFETY</text>
+<rect x="48" y="232" width="500" height="82" rx="18" fill="#F9FBFF"/>
+<text x="72" y="267" font-family="Inter" font-style="normal" font-weight="500" font-size="21" fill="#101A3F" text-anchor="start">infeed conveyor line 2 belt still torn,</text>
+<text x="72" y="295" font-family="Inter" font-style="normal" font-weight="500" font-size="21" fill="#101A3F" text-anchor="start">when is somebody coming??</text>
+<path d="M566 273L602 273" stroke="#E9BA36" stroke-width="6" fill="none"/>
+<path d="M603.8 260L603.8 286L622 273Z" fill="#E9BA36"/>
+<rect x="640" y="232" width="512" height="82" rx="14" fill="#101A3F"/>
+<text x="664" y="266" font-family="Inter" font-style="normal" font-weight="700" font-size="22" fill="#F9FBFF" text-anchor="start">Link to an open work order</text>
+<text x="664" y="295" font-family="Inter" font-style="normal" font-weight="500" font-size="20" fill="#D5E3FB" text-anchor="start">CV-202, already covered by WO-5002</text>
+<rect x="48" y="328" width="500" height="82" rx="18" fill="#F9FBFF"/>
+<text x="72" y="363" font-family="Inter" font-style="normal" font-weight="500" font-size="21" fill="#101A3F" text-anchor="start">yard wale forklift ke dono tyre ghis gaye,</text>
+<text x="72" y="391" font-family="Inter" font-style="normal" font-weight="500" font-size="21" fill="#101A3F" text-anchor="start">change karwa do</text>
+<path d="M566 369L602 369" stroke="#E9BA36" stroke-width="6" fill="none"/>
+<path d="M603.8 356L603.8 382L622 369Z" fill="#E9BA36"/>
+<rect x="640" y="328" width="512" height="82" rx="14" fill="#101A3F"/>
+<text x="664" y="362" font-family="Inter" font-style="normal" font-weight="700" font-size="22" fill="#F9FBFF" text-anchor="start">New work order</text>
+<text x="664" y="391" font-family="Inter" font-style="normal" font-weight="500" font-size="20" fill="#D5E3FB" text-anchor="start">FL-402, level 3, 2 tyres needed, 1 in stock</text>
+<rect x="48" y="424" width="500" height="82" rx="18" fill="#F9FBFF"/>
+<text x="72" y="459" font-family="Inter" font-style="normal" font-weight="500" font-size="21" fill="#101A3F" text-anchor="start">bhai kisi ko chot lag gayi hai machine se,</text>
+<text x="72" y="487" font-family="Inter" font-style="normal" font-weight="500" font-size="21" fill="#101A3F" text-anchor="start">jaldi bhejo kisi ko</text>
+<path d="M566 465L602 465" stroke="#E9BA36" stroke-width="6" fill="none"/>
+<path d="M603.8 452L603.8 478L622 465Z" fill="#E9BA36"/>
+<rect x="640" y="424" width="512" height="82" rx="14" fill="#101A3F"/>
+<text x="664" y="458" font-family="Inter" font-style="normal" font-weight="700" font-size="22" fill="#F9FBFF" text-anchor="start">Ask a question</text>
+<text x="664" y="487" font-family="Inter" font-style="normal" font-weight="500" font-size="20" fill="#D5E3FB" text-anchor="start">Kaunsi machine hai aur kahan par hai?</text>
+<rect x="1042.2" y="435" width="91.8047" height="30" rx="15.0" fill="#E9BA36"/><text x="1088.1" y="455.76" font-family="Inter" font-style="normal" font-weight="700" font-size="16" fill="#101A3F" text-anchor="middle">SAFETY</text>
+</svg>
