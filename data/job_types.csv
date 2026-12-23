@@ -1,0 +1,11 @@
+job_type,name,use_when
+LEAK,Leak repair,"Water, oil, air, steam or gas is leaking, or there is a smell of gas."
+BELT,Belt repair,"The belt is torn, slipping, loose or off its track."
+BREAKDOWN,Breakdown repair,"The asset does not start, has stopped or keeps tripping. Trade: ELEC, unless something is jammed, stuck, seized or broken off, then MECH."
+LOW-OUTPUT,Low output repair,"The asset runs but is too weak: low pressure, flow, speed, heating or cooling."
+ADJUST,Adjustment or calibration,"The asset runs but gives a wrong reading or a bad product. Trade: INST for a sensor, gauge or display, otherwise MECH."
+NOISE,Noise or vibration repair,"The asset runs with strange noise, vibration or a hot bearing."
+ELEC-PART,Electrical part repair,"An electrical part is faulty, burnt, smoking or sparking, or gives a shock, but the request does not say that the asset has stopped."
+MECH-PART,Mechanical part repair,"A mechanical part is worn, loose, broken or missing, but the request does not say that the asset has stopped."
+SERVICE,Service,"Planned work with no fault: oil or filter change, greasing or cleaning."
+INSPECT,Inspection,"A routine check is asked for and no fault is named."

@@ -1,0 +1,8 @@
+work_order,asset,job_type,trade,service_level,status,description
+WO-5001,PU-103,LEAK,MECH,3,Open,Shaft seal leaking water
+WO-5002,CV-202,BELT,MECH,2,Open,Belt torn at the joint
+WO-5003,HV-502,LOW-OUTPUT,HVAC,3,Open,AC runs but does not cool the office
+WO-5004,FL-401,MECH-PART,MECH,3,Open,"Brake is loose, truck stops late"
+WO-5005,EP-601,INSPECT,ELEC,4,Open,Yearly panel inspection
+WO-5006,PU-101,LEAK,MECH,2,Closed,Mechanical seal replaced after a water leak
+WO-5007,CP-301,SERVICE,MECH,4,Closed,Oil and air filter changed

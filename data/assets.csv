@@ -1,0 +1,17 @@
+asset,name,asset_type,functional_location,criticality
+PU-101,Cooling Water Pump,PUMP,Plant 1 / Utility Room,High
+PU-102,Cooling Water Pump,PUMP,Plant 2 / Utility Room,Medium
+PU-103,Effluent Pump,PUMP,Plant 1 / ETP,Medium
+CV-201,Infeed Conveyor,CONVEYOR,Packing Hall / Line 1,High
+CV-202,Infeed Conveyor,CONVEYOR,Packing Hall / Line 2,Medium
+CV-203,Dispatch Conveyor,CONVEYOR,Warehouse / Dispatch Bay,Low
+CP-301,Air Compressor,COMPRESSOR,Plant 1 / Compressor Room,High
+CP-302,Air Compressor,COMPRESSOR,Plant 2 / Compressor Room,Medium
+FL-401,Forklift,FORKLIFT,Warehouse / Loading Area,Medium
+FL-402,Forklift,FORKLIFT,Raw Material Yard,Medium
+HV-501,Package AC,AIRCON,Server Room,High
+HV-502,Split AC,AIRCON,Admin Office,Low
+EP-601,Main Electrical Panel,PANEL,Plant 1 / Electrical Room,High
+EP-602,Lighting Panel,PANEL,Warehouse / Loading Area,Low
+PM-701,Shrink Wrap Machine,PACKER,Packing Hall / Line 1,High
+BL-801,Steam Boiler,BOILER,Boiler House,High

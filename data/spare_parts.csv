@@ -1,0 +1,27 @@
+part,name,asset_type,in_stock
+SP-1001,Mechanical seal,PUMP,4
+SP-1002,Pump bearing,PUMP,6
+SP-1003,Coupling,PUMP,0
+SP-2001,Conveyor belt,CONVEYOR,1
+SP-2002,Roller,CONVEYOR,12
+SP-2003,Drive chain,CONVEYOR,2
+SP-2004,Emergency stop button,CONVEYOR,3
+SP-3001,V-belt,COMPRESSOR,4
+SP-3002,Air filter,COMPRESSOR,3
+SP-3003,Compressor oil can,COMPRESSOR,6
+SP-4001,Forklift battery,FORKLIFT,1
+SP-4002,Forklift tyre,FORKLIFT,1
+SP-4003,Brake shoe set,FORKLIFT,2
+SP-4004,Horn,FORKLIFT,2
+SP-4005,Headlight,FORKLIFT,4
+SP-5001,AC filter,AIRCON,8
+SP-5002,Fan capacitor,AIRCON,5
+SP-6001,MCB,PANEL,10
+SP-6002,Contactor,PANEL,3
+SP-6003,Indicator lamp,PANEL,20
+SP-7001,Sealing heater,PACKER,2
+SP-7002,Cutting blade,PACKER,5
+SP-7003,Photo sensor,PACKER,2
+SP-8001,Safety valve,BOILER,1
+SP-8002,Water level glass,BOILER,3
+SP-8003,Burner nozzle,BOILER,2
