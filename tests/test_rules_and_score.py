@@ -12,7 +12,7 @@ from triage_agent.agent import run_agent
 from triage_agent.labels import read_requests
 from triage_agent.offline_rules import OfflinePlanner
 from triage_agent.records import run_proposals
-from triage_agent.scoring import count_right, count_safety, format_score, score_planner
+from triage_agent.scoring import count_right, count_safety, format_score, score_offline
 from triage_agent.tools import ToolBox, ToolError
 
 from .helpers import DatabaseTest
@@ -86,13 +86,13 @@ class RuleTest(DatabaseTest):
 class ScoreTest(unittest.TestCase):
     def test_rules_on_the_development_requests(self):
         labels = read_requests("dev")
-        rows = score_planner(OfflinePlanner(), "dev", labels)
+        rows = score_offline(OfflinePlanner(), "dev", labels)
         self.assertEqual(count_right(labels, rows)["everything"],
                          {"english": (15, 15), "hinglish": (15, 15)})
 
     def test_wrong_answers_are_counted_per_field_and_language(self):
         labels = read_requests("dev")
-        rows = [dict(row) for row in score_planner(OfflinePlanner(), "dev", labels)]
+        rows = [dict(row) for row in score_offline(OfflinePlanner(), "dev", labels)]
         rows[0].update(trade="ELEC", parts="[]")            # D01, English
         rows[15].update(action="ask", question="Kya?")      # D16, Hinglish
         rows[28].update(safety="")                          # D29, a missed safety request

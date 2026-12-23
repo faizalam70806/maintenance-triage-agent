@@ -3,6 +3,7 @@ import tempfile
 from pathlib import Path
 
 from .agent import run_agent
+from .config import PRICES
 from .database import load_data, open_database, open_read_only
 from .labels import LANGUAGES, expected_answer
 from .records import read_proposal, run_proposals
@@ -11,20 +12,64 @@ FIELDS = ("action", "asset", "job_type", "trade", "service_level", "parts", "wor
           "safety")
 
 
-def score_planner(planner, request_set, requests):
-    """Run a planner on a fresh copy of the sample data, and return its proposals."""
+def score_offline(planner, request_set, requests):
+    """Run the rules in a temporary database, and return their proposals."""
     with tempfile.TemporaryDirectory() as folder:
         path = Path(folder) / "score.db"
         db = open_database(path)
         db.execute("PRAGMA synchronous = OFF")  # a temporary file, so no need to wait
-        load_data(db)
-        read_db = open_read_only(path)
         try:
-            run_id = run_agent(db, read_db, planner, request_set, requests)
-            return run_proposals(db, run_id)
+            return run_on_sample_data(db, path, planner, request_set, requests)
         finally:
-            read_db.close()
             db.close()
+
+
+def run_on_sample_data(db, path, planner, request_set, requests):
+    """Nothing is ever approved in a score database, so every run sees the same data."""
+    load_data(db)
+    read_db = open_read_only(path)
+    try:
+        return run_proposals(db, run_agent(db, read_db, planner, request_set, requests))
+    finally:
+        read_db.close()
+
+
+def saved_ai_runs(db, request_set, labels):
+    """{model: (run, proposals)}: the latest run of each model that has every request."""
+    wanted = {(label["request_id"], label["text"]) for label in labels}
+    found = {}
+    for run in db.execute("SELECT * FROM runs WHERE mode = 'ai' AND request_set = ? "
+                          "ORDER BY run_id", (request_set,)).fetchall():
+        rows = run_proposals(db, run["run_id"])
+        if {(row["request_id"], row["text"]) for row in rows} == wanted:
+            found[run["model"]] = (run, rows)
+    return found
+
+
+def count_tokens(rows):
+    return sum(row["input_tokens"] for row in rows), sum(row["output_tokens"] for row in rows)
+
+
+def cost(model, input_tokens, output_tokens):
+    """US dollars, with the prices from config.py."""
+    input_price, output_price = PRICES[model]
+    return (input_tokens * input_price + output_tokens * output_price) / 1_000_000
+
+
+def format_usage(model, rows):
+    input_tokens, output_tokens = count_tokens(rows)
+    return (f"{input_tokens} input and {output_tokens} output tokens, "
+            f"${cost(model, input_tokens, output_tokens):.4f}")
+
+
+def format_forecast(rows, request_count):
+    """What a full run would cost, if an average request needs as many tokens as these did."""
+    input_tokens, output_tokens = (tokens * request_count / len(rows)
+                                   for tokens in count_tokens(rows))
+    lines = [f"Estimate for {request_count} requests, with the same number of tokens for each:"]
+    lines += [f"  {model}: about ${cost(model, input_tokens, output_tokens):.2f}"
+              for model in PRICES]
+    return "\n".join(lines)
 
 
 def compare(label, row):
