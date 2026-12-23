@@ -2,7 +2,9 @@
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
+from triage_agent import labels
 from triage_agent.database import load_data, load_requests, open_database, open_read_only
 from triage_agent.labels import read_requests
 
@@ -19,6 +21,10 @@ class DatabaseTest(unittest.TestCase):
         load_requests(self.db, read_requests("dev"))
         self.read_db = open_read_only(self.folder / "agent.db")
         self.addCleanup(self.read_db.close)
+        # The tests must not change their result once the real test file is filled in.
+        empty = self.folder / "test_requests.csv"
+        empty.write_text("request_id,text\n", encoding="utf-8")
+        self.enterContext(mock.patch.dict(labels.FILES, test=empty))
 
 
 def good_new(**changes):

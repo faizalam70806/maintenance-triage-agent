@@ -1,7 +1,8 @@
 """The sample data and the labels of the development requests."""
 import unittest
 
-from triage_agent.database import load_data
+from triage_agent.config import DATA_DIR, PROJECT_DIR
+from triage_agent.database import load_data, read_csv
 from triage_agent.labels import find_label_errors, parse_parts, read_requests
 
 from .helpers import DatabaseTest
@@ -23,6 +24,20 @@ class DataTest(DatabaseTest):
         for message in ("language must be", "'BELT' is not allowed", "always has service level 1",
                         "used twice"):
             self.assertIn(message, errors)
+
+    def test_the_test_file_has_no_label_mistakes(self):
+        # Also checks the example rows, and later the requests that replace them.
+        rows = read_csv(DATA_DIR / "test_requests.csv")
+        self.assertGreaterEqual(len(rows), 3)
+        self.assertEqual(find_label_errors(self.read_db, rows), [])
+
+    def test_the_labelling_guide_lists_every_code(self):
+        guide = (PROJECT_DIR / "docs" / "LABELLING.md").read_text(encoding="utf-8")
+        for table in ("assets", "job_types", "spare_parts", "asset_type_jobs"):
+            for row in read_csv(DATA_DIR / f"{table}.csv"):
+                self.assertIn(f"`{next(iter(row.values()))}`", guide)
+        for row in read_csv(DATA_DIR / "job_types.csv"):
+            self.assertIn(row["use_when"], guide)
 
     def test_parts_format(self):
         self.assertEqual(parse_parts("SP-1:2; SP-2:1"),
